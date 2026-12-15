@@ -27,7 +27,7 @@ export const es: SiteDict = {
     ctaSecondary: "Ver Cómo Funciona",
     trustLine:
       "★★★★★ 5.0 en Google · A+ BBB · Agente de bienes raíces con licencia de Illinois · Contratista general de Chicago",
-    imageAlt: "Hilera de bungalós de ladrillo en una calle residencial de Chicago",
+    imageAlt: "Acera arbolada de Chicago junto a una hilera de edificios de dos pisos de ladrillo y piedra gris",
   },
   stats: [
     { value: 77, suffix: "", label: "vecindarios de Chicago atendidos" },

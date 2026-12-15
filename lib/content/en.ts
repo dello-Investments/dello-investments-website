@@ -26,7 +26,8 @@ export const en: SiteDict = {
     ctaSecondary: "See How It Works",
     trustLine:
       "★★★★★ 5.0 Google · A+ BBB · Licensed IL Broker · Licensed Chicago GC",
-    imageAlt: "Row of brick bungalows on a Chicago residential street",
+    imageAlt:
+      "Tree-lined Chicago sidewalk along a row of brick and greystone two-flats",
   },
   stats: [
     { value: 77, suffix: "", label: "Chicago neighborhoods served" },
