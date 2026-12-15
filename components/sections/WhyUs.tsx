@@ -12,12 +12,17 @@ export default function WhyUs({ t, image }: { t: SiteDict; image: ImageMeta }) {
             <p className="section-label">{t.why.label}</p>
             <h2 className="max-w-xl text-3xl sm:text-4xl">{t.why.title}</h2>
           </Reveal>
-          <div className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2">
+          <div className="mt-10 grid gap-5 sm:grid-cols-2">
             {t.why.items.map((item, i) => (
-              <Reveal key={item.title} variant="fade-up" delay={(i % 2) * 100}>
-                <div className="border-l border-mist/40 pl-6">
+              <Reveal
+                key={item.title}
+                variant="fade-up"
+                delay={(i % 2) * 100}
+                className="h-full"
+              >
+                <div className="h-full rounded-xl border-l-4 border-steel bg-white p-6 shadow-card">
                   <h3 className="text-lg">{item.title}</h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-muted">
+                  <p className="mt-2.5 text-[15px] leading-relaxed text-ink/80">
                     {item.body}
                   </p>
                 </div>
@@ -30,7 +35,7 @@ export default function WhyUs({ t, image }: { t: SiteDict; image: ImageMeta }) {
           className="relative mx-auto w-full max-w-md lg:col-span-2"
         >
           <div
-            className="absolute -left-4 -top-4 h-full w-full rounded-2xl bg-mist-light"
+            className="absolute -left-4 -top-4 h-full w-full rounded-2xl bg-steel"
             aria-hidden
           />
           <Image
