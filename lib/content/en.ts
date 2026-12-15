@@ -205,7 +205,8 @@ export const en: SiteDict = {
       "Oak Lawn",
       "+ all of Cook County",
     ],
-    imageAlt: "The Chicago River winding past downtown high-rises",
+    imageAlt:
+      "Aerial view of Chicago neighborhoods and a park, with the downtown skyline in the distance",
   },
   faq: {
     label: "Questions, Answered",

@@ -24,30 +24,36 @@ export default function Positioning({ t }: { t: SiteDict }) {
           </Reveal>
         </div>
       </section>
-      <section className="section-padding">
-        <div className="container-custom grid gap-14 lg:grid-cols-2">
-          <Reveal variant="fade-up">
-            <div>
+      {/* Short bottom padding: Why Dello follows on the same cream, and two full
+          paddings stacked left a big empty gap. */}
+      <section className="pb-4 pt-20 md:pb-6 md:pt-28">
+        <div className="container-custom grid items-stretch gap-8 lg:grid-cols-2 lg:gap-10">
+          <Reveal variant="fade-up" className="h-full">
+            <div className="h-full rounded-2xl border-l-4 border-steel bg-white p-8 shadow-card sm:p-10">
               <h2 className="text-2xl sm:text-3xl">{p.distressed.title}</h2>
-              <p className="mt-4 leading-relaxed text-muted">
+              <p className="mt-4 leading-relaxed text-ink/80">
                 {p.distressed.body1}
               </p>
-              <p className="mt-4 leading-relaxed text-muted">
+              <p className="mt-4 leading-relaxed text-ink/80">
                 {p.distressed.body2}
               </p>
             </div>
           </Reveal>
-          <Reveal variant="fade-up" delay={120}>
-            <div className="rounded-2xl bg-mist-faint p-8 sm:p-10">
-              <h2 className="text-2xl sm:text-3xl">{p.foreclosure.title}</h2>
-              <p className="mt-4 leading-relaxed text-muted">
+          <Reveal variant="fade-up" delay={120} className="h-full">
+            <div className="h-full rounded-2xl bg-steel p-8 shadow-card sm:p-10">
+              <h2 className="text-2xl !text-white sm:text-3xl">
+                {p.foreclosure.title}
+              </h2>
+              <p className="mt-4 leading-relaxed text-white/85">
                 {p.foreclosure.body1}
               </p>
               <p
-                className="rich mt-4 leading-relaxed text-muted"
+                className="rich-invert mt-4 leading-relaxed text-white/85"
                 dangerouslySetInnerHTML={{ __html: p.foreclosure.body2Html }}
               />
-              <p className="mt-4 font-medium text-ink">{p.foreclosure.body3}</p>
+              <p className="mt-5 font-semibold text-mist">
+                {p.foreclosure.body3}
+              </p>
             </div>
           </Reveal>
         </div>

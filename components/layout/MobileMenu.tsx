@@ -1,7 +1,8 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
-import { X, Globe, Phone } from "lucide-react";
+import { X, Globe, Phone, ChevronDown } from "lucide-react";
 import {
   detectLocaleFromPath,
   getDict,
@@ -11,7 +12,7 @@ import {
   LOCALES,
 } from "@/lib/content";
 import { CONTACT } from "@/lib/constants";
-import { footerNav, offerButton } from "@/lib/nav";
+import { headerNav, offerButton } from "@/lib/nav";
 
 export default function MobileMenu({
   open,
@@ -26,8 +27,11 @@ export default function MobileMenu({
   const t = getDict(locale);
   const prefix = localePrefix(locale);
 
-  const navLinks = footerNav(t, locale);
+  // Same menu as the desktop header. Groups fold open one at a time so the
+  // drawer stays short on a phone.
+  const navItems = headerNav(t, locale);
   const offer = offerButton(t, pathname, prefix);
+  const [openGroup, setOpenGroup] = useState<string | null>(null);
 
   return (
     <div
@@ -44,7 +48,7 @@ export default function MobileMenu({
         role="dialog"
         aria-modal="true"
         aria-label="Menu"
-        className={`absolute right-0 top-0 flex h-full w-[300px] flex-col bg-white shadow-lift transition-transform duration-500 ease-drama ${
+        className={`absolute right-0 top-0 flex h-full w-[300px] flex-col overflow-y-auto bg-white shadow-lift transition-transform duration-500 ease-drama ${
           open ? "translate-x-0" : "translate-x-full"
         }`}
       >
@@ -60,17 +64,67 @@ export default function MobileMenu({
           </button>
         </div>
 
-        <nav className="flex flex-col px-6 py-4" aria-label="Mobile">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              onClick={onClose}
-              className="border-b border-mist-light py-4 font-medium text-ink transition-colors hover:text-mist-ink"
-            >
-              {link.label}
-            </Link>
-          ))}
+        <div className="px-6 pt-5">
+          <Link href={offer.href} onClick={onClose} className="btn-mist w-full">
+            {offer.label}
+          </Link>
+        </div>
+
+        <nav
+          className="flex shrink-0 flex-col px-6 py-2"
+          aria-label="Mobile"
+        >
+          {navItems.map((item) =>
+            item.children ? (
+              <div key={item.label} className="border-b border-mist-light">
+                <button
+                  type="button"
+                  aria-expanded={openGroup === item.label}
+                  onClick={() =>
+                    setOpenGroup(openGroup === item.label ? null : item.label)
+                  }
+                  className="flex w-full items-center justify-between py-4 text-left font-medium text-ink"
+                >
+                  {item.label}
+                  <ChevronDown
+                    className={`h-4 w-4 transition-transform ${
+                      openGroup === item.label ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+                {openGroup === item.label && (
+                  <div className="flex flex-col pb-3 pl-3">
+                    {item.children.map((child) => (
+                      <Link
+                        key={child.href}
+                        href={child.href}
+                        onClick={onClose}
+                        className="py-2 text-[15px] text-muted transition-colors hover:text-mist-ink"
+                      >
+                        {child.label}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ) : (
+              <Link
+                key={item.href}
+                href={item.href!}
+                onClick={onClose}
+                className="border-b border-mist-light py-4 font-medium text-ink transition-colors hover:text-mist-ink"
+              >
+                {item.label}
+              </Link>
+            ),
+          )}
+          <Link
+            href={`${prefix}/contact`}
+            onClick={onClose}
+            className="border-b border-mist-light py-4 font-medium text-ink transition-colors hover:text-mist-ink"
+          >
+            {t.nav.contact}
+          </Link>
         </nav>
 
         <div className="mt-2 px-6">
@@ -101,9 +155,6 @@ export default function MobileMenu({
             <Phone className="h-4 w-4" />
             {CONTACT.phone}
           </a>
-          <Link href={offer.href} onClick={onClose} className="btn-mist w-full">
-            {offer.label}
-          </Link>
         </div>
       </div>
     </div>
