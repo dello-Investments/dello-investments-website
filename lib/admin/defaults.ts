@@ -158,7 +158,7 @@ export interface ImageDef {
 export const IMAGES: ImageDef[] = [
   {
     id: "hero",
-    src: "/images/pages/beverly-chicago-bungalow-cash-home-buyers.webp",
+    src: "/images/pages/cash-for-my-house-chicago-avoid-traditional-sale-months-stress.webp",
     label: "Hero photograph",
     where: "Home page, behind the headline",
     defaultAlt: (t) => t.hero.imageAlt,

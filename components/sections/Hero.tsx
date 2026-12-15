@@ -17,21 +17,30 @@ export default function Hero({
 }) {
   const prefix = localePrefix(locale);
   return (
-    <section className="relative flex min-h-[92vh] items-center overflow-hidden bg-navy">
-      <Image
-        src="/images/pages/beverly-chicago-bungalow-cash-home-buyers.webp"
-        alt={image.alt}
-        title={image.title}
-        fill
-        priority
-        className="object-cover object-[60%_center] opacity-50"
-        sizes="100vw"
-      />
+    <section className="relative flex min-h-[92vh] items-start overflow-hidden bg-navy md:items-center">
+      {/* Phones: the photo shows clearly in a band at the top and fades into
+          navy, with the headline below it. Wider screens: the photo sits
+          behind the text with a left-to-right fade. */}
+      <div className="absolute inset-x-0 top-0 h-[330px] md:inset-0 md:h-auto">
+        <Image
+          src="/images/pages/cash-for-my-house-chicago-avoid-traditional-sale-months-stress.webp"
+          alt={image.alt}
+          title={image.title}
+          fill
+          priority
+          className="object-cover object-center md:object-[60%_center] md:opacity-50"
+          sizes="100vw"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-b from-navy/0 via-navy/25 to-navy md:hidden"
+          aria-hidden
+        />
+      </div>
       <div
-        className="absolute inset-0 bg-gradient-to-r from-navy via-navy/85 to-navy/30"
+        className="absolute inset-0 hidden bg-gradient-to-r from-navy via-navy/85 to-navy/30 md:block"
         aria-hidden
       />
-      <div className="container-custom relative pb-32 pt-36">
+      <div className="container-custom relative pb-32 pt-[290px] md:pt-36">
         <div className="hero-stagger max-w-2xl">
           <p className="section-label !text-mist">{t.hero.eyebrow}</p>
           <h1 className="text-4xl leading-[1.12] !text-white sm:text-5xl lg:text-6xl">
