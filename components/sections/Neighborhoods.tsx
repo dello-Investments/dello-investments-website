@@ -21,11 +21,11 @@ export default function Neighborhoods({
       <div className="container-custom grid items-center gap-14 lg:grid-cols-2">
         <Reveal variant="fade-right" className="order-2 lg:order-1">
           <Image
-            src="/images/neighborhoods.webp"
+            src="/images/pages/we-buy-houses-cash-chicago-fair-market-price-no-lowball.webp"
             alt={image.alt}
             title={image.title}
             width={720}
-            height={480}
+            height={540}
             className="rounded-2xl object-cover shadow-lift"
           />
         </Reveal>

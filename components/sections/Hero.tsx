@@ -19,12 +19,12 @@ export default function Hero({
   return (
     <section className="relative flex min-h-[92vh] items-center overflow-hidden bg-navy">
       <Image
-        src="/images/hero-home.webp"
+        src="/images/pages/beverly-chicago-bungalow-cash-home-buyers.webp"
         alt={image.alt}
         title={image.title}
         fill
         priority
-        className="object-cover object-right opacity-40"
+        className="object-cover object-[60%_center] opacity-50"
         sizes="100vw"
       />
       <div

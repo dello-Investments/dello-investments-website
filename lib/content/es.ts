@@ -208,7 +208,7 @@ export const es: SiteDict = {
       "+ todo el condado de Cook",
     ],
     imageAlt:
-      "El río Chicago entre los rascacielos del centro de la ciudad",
+      "Vista aérea de vecindarios de Chicago y un parque, con los rascacielos del centro a lo lejos",
   },
   faq: {
     label: "Preguntas Frecuentes",
