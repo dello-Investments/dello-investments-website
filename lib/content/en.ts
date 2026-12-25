@@ -12,22 +12,21 @@ export const en: SiteDict = {
     languageLabel: "Language",
   },
   hero: {
-    eyebrow: "Licensed Illinois Broker · Licensed Chicago General Contractor",
     titleLead: "We Buy Houses in",
     titleAccent: "Chicago",
-    titleTail: "for Cash, Any Condition, Any Situation.",
+    titleTail: "for Cash, As-Is.",
     subtitle:
-      "Call or text (312) 975-5557, or send a few photos, for a written cash offer within 24 hours. No appointment needed to get your offer.\nNo repairs, no commissions, no closing costs (you only pay your own attorney). Close in as little as 7 days.",
+      "Send a few photos or call (312) 975-5557. Get a written cash offer in 24 hours.",
     bullets: [
-      "Licensed general contractor: we price repairs from real numbers, not guesses",
-      "Licensed Illinois broker: you work with a licensed broker, not a call center",
+      "No repairs. No cleaning.",
+      "No commissions. We pay closing costs, except your own attorney.",
+      "Close in 7 days, or on the date you pick.",
     ],
-    ctaPrimary: "Get My Cash Offer",
-    ctaSecondary: "See How It Works",
-    trustLine:
-      "★★★★★ 5.0 Google · A+ BBB · Licensed IL Broker · Licensed Chicago GC",
+    trustLine: "5.0 on Google · A+ BBB · Licensed in Illinois",
     imageAlt:
       "Tree-lined Chicago sidewalk along a row of brick and greystone two-flats",
+    formTitle: "Get your cash offer",
+    formSubtitle: "In 24 hours. No appointment needed.",
   },
   stats: [
     { value: 77, suffix: "", label: "Chicago neighborhoods served" },
@@ -59,129 +58,92 @@ export const en: SiteDict = {
       },
     ],
   },
-  categoryLinks: {
-    title: "Whatever the situation, there's a path forward.",
-    bodyHtml:
-      'We help Chicago homeowners through <a href="/foreclosure-service-chicago/">foreclosure help in Chicago</a>, <a href="/inherited-property-sales-chicago/">inherited and probate property</a>, and every kind of problem property as a licensed <a href="/property-investment-company-chicago/">Chicago property investment company</a>.',
-    seeAllLabel: "See all the situations we handle →",
-  },
-  positioning: {
-    gc: {
-      title: "Licensed City of Chicago General Contractor",
-      body: "We're not just buyers. We're licensed contractors. We know what every problem property actually costs to fix. That's why our offers are fair and accurate, not lowball guesses. No repairs on you. We handle it.",
-      license: "GC License #TGC137744",
-    },
-    distressed: {
-      title: "Distressed and Damaged Properties",
-      body1:
-        "Code violations? Water or fire damage? A foundation that's seen better days, or years of repairs you never got to? We buy distressed and damaged houses across Chicago and Cook County, exactly as they sit, without asking you to fix a single thing.",
-      body2:
-        "Because we're licensed City of Chicago general contractors, we know what a problem property needs. That means a fair, accurate offer on the kind of house most buyers take one look at and walk away from. No lowballing, no guesswork. Just a real number you can count on.",
-    },
-    foreclosure: {
-      title: "Facing Foreclosure in Illinois",
-      body1:
-        "Foreclosure in Illinois can drag on 12 to 18 months, but the hit to your credit starts the moment you miss a payment, not when the bank finishes.",
-      body2Html:
-        'If you\'re behind on your mortgage or already in pre-foreclosure, you still have options. <a href="/foreclosure-service-chicago/">Selling for cash before the bank takes over</a> can protect your credit, stop the clock, and put money back in your pocket instead of losing it at auction.',
-      body3: "No judgment, no pressure. Just a real path forward.",
-    },
-  },
   story: {
-    label: "Our Story",
-    title: "Neighbors first, investors second.",
-    body1:
-      "Dello Investments was founded in 2021 by Karen Rodriguez and Alexa Cardello, two Chicagoans who believed every homeowner deserves to sell with dignity, on their own timeline, even in a hard season. Karen is a licensed Illinois real estate broker, and Dello Investments holds a City of Chicago general contractor license, so the people making your offer are the same people who understand exactly what your property needs.",
-    body2:
-      "We're proudly certified by the City of Chicago as a woman-owned, veteran-owned, and disability-owned business. When we sit at your kitchen table, we explain every number in the offer, in English or Spanish, and you decide the timeline, with no pressure and no games.",
+    label: "Why Sellers Trust Us",
+    title:
+      "Worried a cash buyer will lowball you, or cut the price right before closing?",
+    intro: "That happens a lot in this business. Here's how we're different:",
     points: [
-      "Licensed Illinois real estate broker #475.201055",
-      "Licensed City of Chicago general contractor #TGC137744",
-      "Transparent, line-by-line offer math",
-      "Se habla español",
+      {
+        title: "We show you our math.",
+        body: "Every offer comes with the numbers, line by line.",
+      },
+      {
+        title: "We're licensed.",
+        body: "Karen Rodriguez is a licensed Illinois real estate broker (#475.201055). We're also a licensed Chicago general contractor (#TGC137744), so we know what repairs really cost.",
+      },
+      {
+        title: "No last-minute price cuts.",
+        body: "We do all our checks right after you sign, in a short inspection window. Once that window ends, the price and terms don't change.",
+      },
     ],
+    licenseLookup: {
+      label: "Look up Karen's license with the State of Illinois",
+      href: "https://online-dfpr.micropact.com/lookup/licenselookup.aspx",
+    },
+    aboutLine:
+      "Karen and Alexa started Dello in 2021. We're woman-owned and veteran-owned, and we speak Spanish.",
     imageAlt:
       "Karen Rodriguez and Alexa Cardello of Dello Investments in front of the Chicago skyline",
   },
   process: {
     label: "How It Works",
-    title: "Four steps with zero stress.",
-    subtitle:
-      "From first call to closing check, you can close in as little as 7 days, but the timeline is always yours to set.",
+    title: "Four simple steps.",
     steps: [
       {
-        title: "Tell us about the property",
-        body: "Call, text, or send the form, and a few basics about the house and your situation is all we need to get started.",
+        title: "Tell us about the house.",
+        body: "Call, text, or fill out the form.",
       },
       {
-        title: "Send a few photos",
-        body: "Snap some pictures with your phone, as-is: no cleaning and no repairs. No appointment needed. Prefer a visit? We can do a quick walkthrough at your convenience.",
+        title: "Send a few photos.",
+        body: "From your phone. No cleaning.",
       },
       {
-        title: "Receive your cash offer in 24 hours",
-        body: "Send a few photos, or have us walk through. Either way you get a written, no-obligation offer within 24 hours, with the math explained line by line. Take your time. It doesn't expire overnight.",
+        title: "Get your offer in 24 hours.",
+        body: "In writing, with no obligation.",
       },
       {
-        title: "Close on your timeline",
-        body: "Whether you close in as little as seven days or later, you pick the date, we cover the closing costs (except your own attorney), and you walk away with cash and closure.",
+        title: "Close on your date.",
+        body: "As soon as 7 days.",
       },
     ],
   },
   situations: {
     label: "Situations We Solve",
     title: "Situations we buy in.",
-    subtitle:
-      "We've helped Chicago homeowners through nearly every circumstance a property can face.",
     items: [
       {
         title: "Inherited & Probate Property",
-        body: "We work alongside estate attorneys and multiple heirs, buy the property as-is, and can even handle what's left inside the house.",
+        body: "We work with heirs and estate attorneys. Leave behind anything you don't want.",
       },
       {
         title: "Foreclosure & Behind on Payments",
-        body: "Illinois foreclosures take 12 to 18 months, so there is more time than you think, and selling before auction can protect your equity and your credit.",
+        body: "Selling before the auction can protect your credit and your equity.",
       },
       {
         title: "Vacant or Damaged Homes",
-        body: "Whether it's fire, water, foundation trouble, or years of vacancy, our contractor's eye means damage lowers the repair line, not the respect you're shown.",
+        body: "Fire, water, foundation, or years sitting empty. We buy it as it sits.",
       },
       {
         title: "Tired Landlords & Multi-Units",
-        body: "From problem tenants to vacant units and deferred maintenance, we buy 2-4 flats and rental portfolios, and tenant-occupied buildings are case by case.",
+        body: "Problem tenants or empty units. We buy 2-4 flats and rental portfolios.",
       },
       {
         title: "Code Violations & Liens",
-        body: "From building court dates to water bills, back taxes, and HOA liens, we've resolved them all at closing, paid from the sale, so you don't have to.",
+        body: "Building court, water bills, back taxes. Paid from the sale at closing.",
       },
       {
         title: "Divorce & Major Life Changes",
-        body: "A fast, discreet, fair sale lets both parties move forward, with a neutral number everyone can verify.",
+        body: "A fast, fair sale with a number everyone can check.",
       },
     ],
-  },
-  why: {
-    label: "Why Dello",
-    title: "Why Chicago homeowners choose Dello.",
-    items: [
-      {
-        title: "Licensed Illinois real estate broker",
-        body: "You work directly with a licensed broker, not a call center.",
-      },
-      {
-        title: "Licensed and insured City of Chicago general contractor",
-        body: "We assess every property accurately because we know what repairs cost.",
-      },
-      {
-        title: "Transparent offer calculations",
-        body: "We show you how we got to the number.",
-      },
-      {
-        title: "Woman, veteran, and Latine-owned",
-        body: "Latine-owned, and City of Chicago certified WBE, VBE, and BEPD.",
-      },
+    moreLabel: "Learn more:",
+    links: [
+      { label: "foreclosure help in Chicago", href: "/foreclosure-service-chicago/" },
+      { label: "inherited and probate property", href: "/inherited-property-sales-chicago/" },
+      { label: "Chicago property investment company", href: "/property-investment-company-chicago/" },
+      { label: "See all the situations we handle →", href: "/situations/" },
     ],
-    imageAlt:
-      "Chicago Humboldt Park neighborhood street of two-flats with the downtown skyline beyond",
   },
   neighborhoods: {
     label: "Where We Buy",
@@ -250,7 +212,8 @@ export const en: SiteDict = {
     title: "Tell us about your property.",
     subtitle:
       "A few details is all it takes, and you'll hear back within 24 hours, usually much sooner.",
-    name: "Full name",
+    firstName: "First name",
+    lastName: "Last name",
     phone: "Phone number",
     email: "Email address",
     addressField: "Property address",

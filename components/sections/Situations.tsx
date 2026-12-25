@@ -6,6 +6,7 @@ import {
   FileWarning,
   HeartHandshake,
 } from "lucide-react";
+import Link from "next/link";
 import type { SiteDict } from "@/lib/content/types";
 import Reveal from "@/components/ui/Reveal";
 
@@ -22,13 +23,12 @@ export default function Situations({ t }: { t: SiteDict }) {
   return (
     <section
       id="situations"
-      className="section-padding scroll-mt-24 bg-mist-faint"
+      className="section-padding scroll-mt-24"
     >
       <div className="container-custom">
         <Reveal variant="fade-up" className="max-w-2xl">
           <p className="section-label">{t.situations.label}</p>
           <h2 className="text-3xl sm:text-4xl">{t.situations.title}</h2>
-          <p className="mt-4 text-muted">{t.situations.subtitle}</p>
         </Reveal>
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {t.situations.items.map((item, i) => {
@@ -48,6 +48,24 @@ export default function Situations({ t }: { t: SiteDict }) {
             );
           })}
         </div>
+        {/* Links to the three category money pages and the situations index.
+            Moved here from the old "path forward" band; keep the anchor text. */}
+        <Reveal variant="fade-up">
+          <p className="mt-10 text-center text-muted">
+            {t.situations.moreLabel}{" "}
+            {t.situations.links.map((link, i) => (
+              <span key={link.href}>
+                {i > 0 && <span aria-hidden> · </span>}
+                <Link
+                  href={link.href}
+                  className="font-medium text-steel underline decoration-mist underline-offset-4 transition-colors hover:text-navy"
+                >
+                  {link.label}
+                </Link>
+              </span>
+            ))}
+          </p>
+        </Reveal>
       </div>
     </section>
   );

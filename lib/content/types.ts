@@ -15,16 +15,17 @@ export interface SiteDict {
     languageLabel: string;
   };
   hero: {
-    eyebrow: string;
     titleLead: string;
     titleAccent: string;
     titleTail: string;
+    // One short line. The phone number in it becomes a tap-to-call link.
     subtitle: string;
     bullets: string[];
-    ctaPrimary: string;
-    ctaSecondary: string;
     trustLine: string;
     imageAlt: string;
+    // Heading and line over the short lead form in the hero.
+    formTitle: string;
+    formSubtitle: string;
   };
   stats: { value: number; suffix: string; label: string }[];
   certs: {
@@ -34,49 +35,31 @@ export interface SiteDict {
     // badge graphics exist for these and none are needed.
     licenses: { name: string; number: string }[];
   };
-  // Post-hero band linking the three money-page categories. bodyHtml carries
-  // inline anchors, rendered with dangerouslySetInnerHTML (static, our copy).
-  categoryLinks: {
-    title: string;
-    bodyHtml: string;
-    seeAllLabel: string;
-  };
-  // The three positioning bands (licensed-GC, distressed, foreclosure).
-  positioning: {
-    gc: { title: string; body: string; license: string };
-    distressed: { title: string; body1: string; body2: string };
-    foreclosure: {
-      title: string;
-      body1: string;
-      body2Html: string;
-      body3: string;
-    };
-  };
+  // The trust section: the seller's worry as a question, then how Dello
+  // answers it (open math, licenses, no late price cuts). Keeps the "story"
+  // key because the admin's team photo reads story.imageAlt.
   story: {
     label: string;
     title: string;
-    body1: string;
-    body2: string;
-    points: string[];
+    intro: string;
+    points: { title: string; body: string }[];
+    licenseLookup: { label: string; href: string };
+    aboutLine: string;
     imageAlt: string;
   };
   process: {
     label: string;
     title: string;
-    subtitle: string;
     steps: { title: string; body: string }[];
   };
   situations: {
     label: string;
     title: string;
-    subtitle: string;
     items: { title: string; body: string }[];
-  };
-  why: {
-    label: string;
-    title: string;
-    items: { title: string; body: string }[];
-    imageAlt: string;
+    // Links to the three category money pages and the situations index.
+    // Their anchor text is part of the internal linking plan, keep it.
+    moreLabel: string;
+    links: { label: string; href: string }[];
   };
   neighborhoods: {
     label: string;
@@ -101,7 +84,8 @@ export interface SiteDict {
     label: string;
     title: string;
     subtitle: string;
-    name: string;
+    firstName: string;
+    lastName: string;
     phone: string;
     email: string;
     addressField: string;

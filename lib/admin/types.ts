@@ -67,6 +67,10 @@ export interface Lead {
   at: string;
   source: "form" | "chat";
   name: string;
+  // Separate first and last name from the cash-offer form (since December
+  // 2026). `name` still holds both joined. Missing on older and chat leads.
+  firstName?: string;
+  lastName?: string;
   phone: string;
   email: string;
   address: string;

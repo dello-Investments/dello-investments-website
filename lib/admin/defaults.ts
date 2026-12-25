@@ -167,7 +167,7 @@ export const IMAGES: ImageDef[] = [
     id: "team",
     src: "/images/pages/dello-investments-team-chicago-real-estate.webp",
     label: "Karen and Alexa",
-    where: "Home page, Our story",
+    where: "Home page, Why sellers trust us",
     defaultAlt: (t) => t.story.imageAlt,
   },
   {
@@ -176,13 +176,6 @@ export const IMAGES: ImageDef[] = [
     label: "Neighborhoods photograph",
     where: "Home page, Where we buy",
     defaultAlt: (t) => t.neighborhoods.imageAlt,
-  },
-  {
-    id: "why",
-    src: "/images/home-sell.webp",
-    label: "House photograph",
-    where: "Home page, Why sell to us",
-    defaultAlt: (t) => t.why.imageAlt,
   },
   {
     id: "badge-wbe",

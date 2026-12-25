@@ -62,6 +62,8 @@ export async function recordLead(
     at: at.toISOString(),
     source: input.source,
     name: clip(input.name, 200),
+    ...(input.firstName && { firstName: clip(input.firstName, 100) }),
+    ...(input.lastName && { lastName: clip(input.lastName, 100) }),
     phone: clip(input.phone, 50),
     email: clip(input.email, 200),
     address: clip(input.address, 300),
