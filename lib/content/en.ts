@@ -58,33 +58,32 @@ export const en: SiteDict = {
       },
     ],
   },
-  story: {
-    label: "Why Sellers Trust Us",
-    title:
-      "Worried a cash buyer will lowball you, or cut the price right before closing?",
-    intro: "That happens a lot in this business. Here's how we're different:",
-    points: [
+  reviews: {
+    title: "What sellers say.",
+    ratingLine: "5.0 on Google",
+    allLink: "Read all our reviews",
+    items: [
       {
-        title: "We show you our math.",
-        body: "Every offer comes with the numbers, line by line.",
+        quote:
+          "They actually advised me not to sell my house right now and instead gave me some solutions that truly made sense for me. That kind of integrity is rare these days.",
+        name: "Osiris M.",
+        source: "Google",
       },
       {
-        title: "We're licensed.",
-        body: "Karen Rodriguez is a licensed Illinois real estate broker (#475.201055). We're also a licensed Chicago general contractor (#TGC137744), so we know what repairs really cost.",
+        quote:
+          "Dello Investments got back to me very quickly. Alexa came out to my property and gave me an honest evaluation. The process was smooth, and I appreciated the transparency. I highly recommend them to anyone looking to sell their house hassle-free!",
+        name: "Mariana",
+        source: "Google",
       },
       {
-        title: "No last-minute price cuts.",
-        body: "We do all our checks right after you sign, in a short inspection window. Once that window ends, the price and terms don't change.",
+        quote:
+          "When I've had real estate questions, Karen has been helpful, clear, and quick to respond. Strong recommendation in Chicago.",
+        name: "Marco S.",
+        source: "BBB",
       },
     ],
-    licenseLookup: {
-      label: "Look up Karen's license with the State of Illinois",
-      href: "https://online-dfpr.micropact.com/lookup/licenselookup.aspx",
-    },
     aboutLine:
       "Karen and Alexa started Dello in 2021. We're woman-owned and veteran-owned, and we speak Spanish.",
-    imageAlt:
-      "Karen Rodriguez and Alexa Cardello of Dello Investments in front of the Chicago skyline",
   },
   process: {
     label: "How It Works",

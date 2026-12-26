@@ -35,17 +35,14 @@ export interface SiteDict {
     // badge graphics exist for these and none are needed.
     licenses: { name: string; number: string }[];
   };
-  // The trust section: the seller's worry as a question, then how Dello
-  // answers it (open math, licenses, no late price cuts). Keeps the "story"
-  // key because the admin's team photo reads story.imageAlt.
-  story: {
-    label: string;
+  // Review section right under the stats bar: real seller quotes, first
+  // name and last initial only. `source` is where the review lives.
+  reviews: {
     title: string;
-    intro: string;
-    points: { title: string; body: string }[];
-    licenseLookup: { label: string; href: string };
+    ratingLine: string;
+    allLink: string;
+    items: { quote: string; name: string; source: string }[];
     aboutLine: string;
-    imageAlt: string;
   };
   process: {
     label: string;

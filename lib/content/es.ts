@@ -57,33 +57,32 @@ export const es: SiteDict = {
       },
     ],
   },
-  story: {
-    label: "Por Qué Confían en Nosotros",
-    title:
-      "¿Le preocupa que un comprador en efectivo le ofrezca muy poco, o le baje el precio justo antes del cierre?",
-    intro: "Eso pasa mucho en este negocio. Así es como somos diferentes:",
-    points: [
+  reviews: {
+    title: "Lo que dicen los vendedores.",
+    ratingLine: "5.0 en Google",
+    allLink: "Lea todas nuestras reseñas",
+    items: [
       {
-        title: "Le mostramos nuestras cuentas.",
-        body: "Cada oferta incluye los números, línea por línea.",
+        quote:
+          "They actually advised me not to sell my house right now and instead gave me some solutions that truly made sense for me. That kind of integrity is rare these days.",
+        name: "Osiris M.",
+        source: "Google",
       },
       {
-        title: "Tenemos licencia.",
-        body: "Karen Rodriguez es agente de bienes raíces con licencia de Illinois (#475.201055). También somos contratista general con licencia de Chicago (#TGC137744), así que sabemos lo que cuestan las reparaciones.",
+        quote:
+          "Dello Investments got back to me very quickly. Alexa came out to my property and gave me an honest evaluation. The process was smooth, and I appreciated the transparency. I highly recommend them to anyone looking to sell their house hassle-free!",
+        name: "Mariana",
+        source: "Google",
       },
       {
-        title: "Sin rebajas de último momento.",
-        body: "Hacemos todas nuestras revisiones justo después de firmar, en un periodo corto de inspección. Cuando ese periodo termina, el precio y las condiciones no cambian.",
+        quote:
+          "When I've had real estate questions, Karen has been helpful, clear, and quick to respond. Strong recommendation in Chicago.",
+        name: "Marco S.",
+        source: "BBB",
       },
     ],
-    licenseLookup: {
-      label: "Verifique la licencia de Karen con el Estado de Illinois",
-      href: "https://online-dfpr.micropact.com/lookup/licenselookup.aspx",
-    },
     aboutLine:
       "Karen y Alexa fundaron Dello en 2021. Somos una empresa de mujeres y de veteranos, y hablamos español.",
-    imageAlt:
-      "Alexa Cardello y Karen Rodriguez de Dello Investments, fotografiadas con el horizonte de Chicago de fondo",
   },
   process: {
     label: "Cómo Funciona",

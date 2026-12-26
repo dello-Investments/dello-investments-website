@@ -5,7 +5,7 @@ import { resolveImage } from "@/lib/admin/store";
 import type { Overrides } from "@/lib/admin/types";
 import Hero from "@/components/sections/Hero";
 import StatsBar from "@/components/sections/StatsBar";
-import Story from "@/components/sections/Story";
+import Reviews from "@/components/sections/Reviews";
 import Process from "@/components/sections/Process";
 import Situations from "@/components/sections/Situations";
 import Neighborhoods from "@/components/sections/Neighborhoods";
@@ -35,7 +35,7 @@ export default function HomePage({
       />
       <Hero t={t} locale={locale} image={img("hero")} />
       <StatsBar t={t} certImages={CERT_IMAGE_IDS.map(img)} />
-      <Story t={t} image={img("team")} />
+      <Reviews t={t} />
       <Process t={t} />
       <Situations t={t} />
       <Neighborhoods t={t} image={img("neighborhoods")} />
