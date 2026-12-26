@@ -164,25 +164,11 @@ export const IMAGES: ImageDef[] = [
     defaultAlt: (t) => t.hero.imageAlt,
   },
   {
-    id: "team",
-    src: "/images/pages/dello-investments-team-chicago-real-estate.webp",
-    label: "Karen and Alexa",
-    where: "Home page, Our story",
-    defaultAlt: (t) => t.story.imageAlt,
-  },
-  {
     id: "neighborhoods",
     src: "/images/pages/we-buy-houses-cash-chicago-fair-market-price-no-lowball.webp",
     label: "Neighborhoods photograph",
     where: "Home page, Where we buy",
     defaultAlt: (t) => t.neighborhoods.imageAlt,
-  },
-  {
-    id: "why",
-    src: "/images/home-sell.webp",
-    label: "House photograph",
-    where: "Home page, Why sell to us",
-    defaultAlt: (t) => t.why.imageAlt,
   },
   {
     id: "badge-wbe",

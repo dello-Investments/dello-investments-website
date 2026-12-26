@@ -10,7 +10,6 @@ export default function Process({ t }: { t: SiteDict }) {
           <h2 className="text-3xl !text-white sm:text-4xl">
             {t.process.title}
           </h2>
-          <p className="mt-4 text-white/65">{t.process.subtitle}</p>
         </Reveal>
         <div className="mt-14 grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           {t.process.steps.map((step, i) => (

@@ -16,7 +16,7 @@ export default function StatsBar({
   return (
     <section className="container-custom relative z-10 -mt-20">
       <Reveal variant="fade-up">
-        <div className="rounded-2xl bg-white px-6 py-10 shadow-lift sm:px-10">
+        <div className="rounded-2xl bg-white px-6 py-8 shadow-lift sm:px-10">
           <div className="grid grid-cols-2 gap-8 lg:grid-cols-4">
             {t.stats.map((stat, i) => (
               <div
@@ -32,7 +32,7 @@ export default function StatsBar({
               </div>
             ))}
           </div>
-          <div className="mt-10 flex flex-col items-center gap-5 border-t border-mist-light pt-8">
+          <div className="mt-8 flex flex-col items-center gap-4 border-t border-mist-light pt-6">
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-mist-ink">
               {t.certs.label}
             </p>

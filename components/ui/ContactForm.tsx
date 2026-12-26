@@ -9,17 +9,25 @@ import Step2 from "./Step2";
 
 // Localized cash-offer form. Includes a honeypot ("company") that stays
 // invisible to humans; the API silently accepts bot submissions that fill it.
+// `compact` (the homepage forms) drops the optional message box so the form
+// stays short. `heading` swaps in a shorter title; `heading={null}` hides it
+// when the section around the form already has one.
 export default function ContactForm({
   t,
   s,
   lang,
+  heading,
+  compact = false,
 }: {
   t: SiteDict["contactPage"];
   s: SiteDict["step2"];
   lang: string;
+  heading?: { title: string; subtitle: string } | null;
+  compact?: boolean;
 }) {
   const [values, setValues] = useState({
-    name: "",
+    firstName: "",
+    lastName: "",
     phone: "",
     email: "",
     address: "",
@@ -32,10 +40,12 @@ export default function ContactForm({
   );
   // Step 1 hands back the lead id and a signed key so Step 2 attaches to the
   // same lead. Missing (storage off, or the honeypot tripped) = plain thanks.
-  const [lead, setLead] = useState<{ id: string | null; token: string | null }>({
-    id: null,
-    token: null,
-  });
+  const [lead, setLead] = useState<{ id: string | null; token: string | null }>(
+    {
+      id: null,
+      token: null,
+    },
+  );
 
   const turnstileContainer = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -52,7 +62,8 @@ export default function ContactForm({
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     const next: Record<string, string> = {};
-    if (!values.name.trim()) next.name = t.required;
+    if (!values.firstName.trim()) next.firstName = t.required;
+    if (!values.lastName.trim()) next.lastName = t.required;
     if (!values.phone.trim()) next.phone = t.required;
     if (!values.address.trim()) next.address = t.required;
     if (values.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email))
@@ -72,8 +83,13 @@ export default function ContactForm({
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        // First and last name are kept apart (so we greet "Mary Ann" right)
+        // and also joined into `name`, which the admin, email and CRM read.
         body: JSON.stringify({
           ...values,
+          firstName: values.firstName.trim(),
+          lastName: values.lastName.trim(),
+          name: `${values.firstName.trim()} ${values.lastName.trim()}`,
           ...attribution(),
           ...(turnstileToken && { turnstileToken }),
         }),
@@ -112,10 +128,16 @@ export default function ContactForm({
 
   return (
     <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
-      <div className="mb-2">
-        <h2 className="text-2xl sm:text-3xl">{t.offerTitle}</h2>
-        <p className="mt-2 text-muted">{t.offerSubtitle}</p>
-      </div>
+      {heading !== null && (
+        <div className="mb-2">
+          <h2 className="text-2xl sm:text-3xl">
+            {heading?.title ?? t.offerTitle}
+          </h2>
+          <p className="mt-2 text-muted">
+            {heading?.subtitle ?? t.offerSubtitle}
+          </p>
+        </div>
+      )}
       {/* Honeypot, visually hidden, tab-skipped, ignored by real users */}
       <div
         className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden"
@@ -137,19 +159,39 @@ export default function ContactForm({
         <div>
           <input
             type="text"
-            placeholder={t.name}
-            aria-label={t.name}
-            maxLength={200}
-            value={values.name}
-            onChange={set("name")}
-            className={inputCls("name")}
+            placeholder={t.firstName}
+            aria-label={t.firstName}
+            autoComplete="given-name"
+            maxLength={100}
+            value={values.firstName}
+            onChange={set("firstName")}
+            className={inputCls("firstName")}
           />
-          {errors.name && (
+          {errors.firstName && (
             <p role="alert" className="mt-1 text-xs text-red-600">
-              {errors.name}
+              {errors.firstName}
             </p>
           )}
         </div>
+        <div>
+          <input
+            type="text"
+            placeholder={t.lastName}
+            aria-label={t.lastName}
+            autoComplete="family-name"
+            maxLength={100}
+            value={values.lastName}
+            onChange={set("lastName")}
+            className={inputCls("lastName")}
+          />
+          {errors.lastName && (
+            <p role="alert" className="mt-1 text-xs text-red-600">
+              {errors.lastName}
+            </p>
+          )}
+        </div>
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <input
             type="tel"
@@ -166,22 +208,22 @@ export default function ContactForm({
             </p>
           )}
         </div>
-      </div>
-      <div>
-        <input
-          type="email"
-          placeholder={t.email}
-          aria-label={t.email}
-          maxLength={200}
-          value={values.email}
-          onChange={set("email")}
-          className={inputCls("email")}
-        />
-        {errors.email && (
-          <p role="alert" className="mt-1 text-xs text-red-600">
-            {errors.email}
-          </p>
-        )}
+        <div>
+          <input
+            type="email"
+            placeholder={t.email}
+            aria-label={t.email}
+            maxLength={200}
+            value={values.email}
+            onChange={set("email")}
+            className={inputCls("email")}
+          />
+          {errors.email && (
+            <p role="alert" className="mt-1 text-xs text-red-600">
+              {errors.email}
+            </p>
+          )}
+        </div>
       </div>
       <div>
         <input
@@ -199,15 +241,17 @@ export default function ContactForm({
           </p>
         )}
       </div>
-      <textarea
-        placeholder={t.messagePlaceholder}
-        aria-label={t.message}
-        maxLength={5000}
-        rows={4}
-        value={values.message}
-        onChange={set("message")}
-        className="w-full resize-y rounded-lg border border-mist px-4 py-3.5 text-base outline-none transition-colors focus:border-mist"
-      />
+      {!compact && (
+        <textarea
+          placeholder={t.messagePlaceholder}
+          aria-label={t.message}
+          maxLength={5000}
+          rows={4}
+          value={values.message}
+          onChange={set("message")}
+          className="w-full resize-y rounded-lg border border-mist px-4 py-3.5 text-base outline-none transition-colors focus:border-mist"
+        />
+      )}
       <div ref={turnstileContainer} />
       {status === "error" && (
         <p role="alert" className="text-sm text-red-600">

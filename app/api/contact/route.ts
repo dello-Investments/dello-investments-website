@@ -35,6 +35,8 @@ const esc = (s: string) =>
 
 const CAPS: Record<string, number> = {
   name: 200,
+  firstName: 100,
+  lastName: 100,
   email: 200,
   phone: 50,
   address: 300,
@@ -66,6 +68,8 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     const {
       name,
+      firstName,
+      lastName,
       email,
       phone,
       address,
@@ -133,6 +137,8 @@ export async function POST(req: NextRequest) {
     const lead = await recordLead({
       source: "form",
       name,
+      firstName: typeof firstName === "string" ? firstName : undefined,
+      lastName: typeof lastName === "string" ? lastName : undefined,
       phone,
       email,
       address,

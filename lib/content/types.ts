@@ -15,16 +15,17 @@ export interface SiteDict {
     languageLabel: string;
   };
   hero: {
-    eyebrow: string;
     titleLead: string;
     titleAccent: string;
     titleTail: string;
+    // One short line. The phone number in it becomes a tap-to-call link.
     subtitle: string;
     bullets: string[];
-    ctaPrimary: string;
-    ctaSecondary: string;
     trustLine: string;
     imageAlt: string;
+    // Heading and line over the short lead form in the hero.
+    formTitle: string;
+    formSubtitle: string;
   };
   stats: { value: number; suffix: string; label: string }[];
   certs: {
@@ -34,49 +35,28 @@ export interface SiteDict {
     // badge graphics exist for these and none are needed.
     licenses: { name: string; number: string }[];
   };
-  // Post-hero band linking the three money-page categories. bodyHtml carries
-  // inline anchors, rendered with dangerouslySetInnerHTML (static, our copy).
-  categoryLinks: {
+  // Review section right under the stats bar: real seller quotes, first
+  // name and last initial only. `source` is where the review lives.
+  reviews: {
     title: string;
-    bodyHtml: string;
-    seeAllLabel: string;
-  };
-  // The three positioning bands (licensed-GC, distressed, foreclosure).
-  positioning: {
-    gc: { title: string; body: string; license: string };
-    distressed: { title: string; body1: string; body2: string };
-    foreclosure: {
-      title: string;
-      body1: string;
-      body2Html: string;
-      body3: string;
-    };
-  };
-  story: {
-    label: string;
-    title: string;
-    body1: string;
-    body2: string;
-    points: string[];
-    imageAlt: string;
+    ratingLine: string;
+    allLink: string;
+    items: { quote: string; name: string; source: string }[];
+    aboutLine: string;
   };
   process: {
     label: string;
     title: string;
-    subtitle: string;
     steps: { title: string; body: string }[];
   };
   situations: {
     label: string;
     title: string;
-    subtitle: string;
     items: { title: string; body: string }[];
-  };
-  why: {
-    label: string;
-    title: string;
-    items: { title: string; body: string }[];
-    imageAlt: string;
+    // Links to the three category money pages and the situations index.
+    // Their anchor text is part of the internal linking plan, keep it.
+    moreLabel: string;
+    links: { label: string; href: string }[];
   };
   neighborhoods: {
     label: string;
@@ -91,6 +71,15 @@ export interface SiteDict {
     title: string;
     items: { q: string; a: string }[];
   };
+  // Bottom of the homepage: "three ways to get started" beside a second
+  // copy of the lead form (the old Squarespace layout).
+  bottomForm: {
+    title: string;
+    intro: string;
+    call: { label: string; body: string };
+    offer: { label: string; body: string };
+    email: { label: string; body: string };
+  };
   cta: {
     title: string;
     body: string;
@@ -101,7 +90,8 @@ export interface SiteDict {
     label: string;
     title: string;
     subtitle: string;
-    name: string;
+    firstName: string;
+    lastName: string;
     phone: string;
     email: string;
     addressField: string;

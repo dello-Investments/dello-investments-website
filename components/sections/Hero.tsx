@@ -1,10 +1,10 @@
 import Image from "next/image";
-import Link from "next/link";
 import { Star } from "lucide-react";
 import type { SiteDict } from "@/lib/content/types";
-import { localePrefix, type Locale } from "@/lib/content";
+import type { Locale } from "@/lib/content";
 import type { ImageMeta } from "@/lib/admin/types";
 import { CONTACT } from "@/lib/constants";
+import ContactForm from "@/components/ui/ContactForm";
 
 export default function Hero({
   t,
@@ -15,7 +15,6 @@ export default function Hero({
   locale: Locale;
   image: ImageMeta;
 }) {
-  const prefix = localePrefix(locale);
   return (
     <section className="relative flex min-h-[92vh] items-start overflow-hidden bg-navy md:items-center">
       {/* Phones: the photo shows clearly in a band at the top and fades into
@@ -40,36 +39,29 @@ export default function Hero({
         className="absolute inset-0 hidden bg-gradient-to-r from-navy via-navy/85 to-navy/30 md:block"
         aria-hidden
       />
-      <div className="container-custom relative pb-32 pt-[290px] md:pt-36">
+      <div className="container-custom relative grid w-full grid-cols-1 items-center gap-10 pb-32 pt-[290px] md:pt-36 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
         <div className="hero-stagger max-w-2xl">
-          <p className="section-label !text-mist">{t.hero.eyebrow}</p>
           <h1 className="text-4xl leading-[1.12] !text-white sm:text-5xl lg:text-6xl">
             {t.hero.titleLead}{" "}
             <em className="italic text-mist">{t.hero.titleAccent}</em>{" "}
             {t.hero.titleTail}
           </h1>
-          {/* A line break in the subtitle starts a new, spaced line. The phone
-              number in it becomes a tap-to-call link. */}
-          {t.hero.subtitle.split("\n").map((line, i) => (
-            <p
-              key={i}
-              className={`${i === 0 ? "mt-6" : "mt-3"} max-w-xl text-lg leading-relaxed text-white/75`}
-            >
-              {line.split(CONTACT.phone).map((part, j) => (
-                <span key={j}>
-                  {j > 0 && (
-                    <a
-                      href={CONTACT.phoneHref}
-                      className="font-semibold text-white underline decoration-mist underline-offset-4 hover:text-mist"
-                    >
-                      {CONTACT.phone}
-                    </a>
-                  )}
-                  {part}
-                </span>
-              ))}
-            </p>
-          ))}
+          {/* The phone number in the subtitle becomes a tap-to-call link. */}
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/75">
+            {t.hero.subtitle.split(CONTACT.phone).map((part, j) => (
+              <span key={j}>
+                {j > 0 && (
+                  <a
+                    href={CONTACT.phoneHref}
+                    className="whitespace-nowrap font-semibold text-white underline decoration-mist underline-offset-4 hover:text-mist"
+                  >
+                    {CONTACT.phone}
+                  </a>
+                )}
+                {part}
+              </span>
+            ))}
+          </p>
           <ul className="mt-6 space-y-2.5">
             {t.hero.bullets.map((bullet) => (
               <li
@@ -83,14 +75,6 @@ export default function Hero({
               </li>
             ))}
           </ul>
-          <div className="mt-9 flex flex-wrap gap-4">
-            <Link href={`${prefix}/contact`} className="btn-mist">
-              {t.hero.ctaPrimary}
-            </Link>
-            <a href={`${prefix}/#process`} className="btn-outline-light">
-              {t.hero.ctaSecondary}
-            </a>
-          </div>
           <p className="mt-8 flex items-center gap-2 text-sm text-white/60">
             <span className="flex text-mist" aria-hidden>
               {Array.from({ length: 5 }).map((_, i) => (
@@ -99,6 +83,20 @@ export default function Hero({
             </span>
             {t.hero.trustLine}
           </p>
+        </div>
+        {/* The lead form sits in the hero, the one call to action on the
+            page besides the phone number. Same form and Step 2 as /contact. */}
+        <div
+          id="offer-form"
+          className="scroll-mt-28 rounded-2xl bg-white p-6 shadow-lift sm:p-8"
+        >
+          <ContactForm
+            t={t.contactPage}
+            s={t.step2}
+            lang={locale}
+            heading={{ title: t.hero.formTitle, subtitle: t.hero.formSubtitle }}
+            compact
+          />
         </div>
       </div>
     </section>
