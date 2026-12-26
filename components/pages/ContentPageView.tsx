@@ -16,7 +16,7 @@ import {
 } from "@/lib/pages";
 import SectionRows from "@/components/pages/SectionRows";
 import FAQAccordion from "@/components/ui/FAQAccordion";
-import CTASection from "@/components/sections/CTASection";
+import BottomForm from "@/components/sections/BottomForm";
 import CommercialCTA from "@/components/sections/CommercialCTA";
 import MapCard from "@/components/sections/MapCard";
 import Reveal from "@/components/ui/Reveal";
@@ -186,7 +186,7 @@ export default function ContentPageView({ page }: { page: ContentPage }) {
       {page.form === "commercial" ? (
         <CommercialCTA />
       ) : (
-        <CTASection t={t} locale="en" />
+        <BottomForm t={t} locale="en" />
       )}
     </>
   );

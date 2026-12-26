@@ -210,12 +210,6 @@ export const en: SiteDict = {
     },
     email: { label: "Email:", body: "Send us your address and situation." },
   },
-  cta: {
-    title: "Get your fair cash offer today.",
-    body: "It takes five minutes to start and costs nothing to hear the number, and when you call, text, or send the form, Karen's team answers seven days a week.",
-    call: "Call or Text (312) 975-5557",
-    form: "Request My Offer Online",
-  },
   contactPage: {
     label: "Contact",
     title: "Tell us about your property.",

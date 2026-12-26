@@ -225,12 +225,6 @@ export const es: SiteDict = {
     },
     email: { label: "Correo:", body: "Mándenos la dirección y su situación." },
   },
-  cta: {
-    title: "Obtenga hoy su oferta justa en efectivo.",
-    body: "Empezar toma cinco minutos y escuchar el número no cuesta nada, y cuando llame, envíe un texto o llene el formulario, el equipo de Karen le responderá cualquier día de la semana.",
-    call: "Llame o Envíe Texto al (312) 975-5557",
-    form: "Solicitar Mi Oferta en Línea",
-  },
   contactPage: {
     label: "Contacto",
     title: "Cuéntenos sobre su propiedad.",
