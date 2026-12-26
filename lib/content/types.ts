@@ -80,12 +80,6 @@ export interface SiteDict {
     offer: { label: string; body: string };
     email: { label: string; body: string };
   };
-  cta: {
-    title: string;
-    body: string;
-    call: string;
-    form: string;
-  };
   contactPage: {
     label: string;
     title: string;

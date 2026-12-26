@@ -4,9 +4,11 @@ import { CONTACT } from "@/lib/constants";
 import ContactForm from "@/components/ui/ContactForm";
 import Reveal from "@/components/ui/Reveal";
 
-// Bottom of the homepage, the old Squarespace layout: three ways to get
-// started on the left, a second copy of the lead form on the right. Same form,
-// same Step 2 and same /api/contact as the hero; submitPage tells them apart.
+// Closing section on the homepage, every content page, blog post and the blog
+// index (the old Squarespace layout): three ways to get started on the left,
+// the lead form on the right. Same form, Step 2 and /api/contact as the hero
+// and /contact; the lead's submitPage says which page it came from.
+// The commercial page keeps its own form (CommercialCTA).
 export default function BottomForm({
   t,
   locale,
