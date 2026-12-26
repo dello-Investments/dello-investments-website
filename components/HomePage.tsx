@@ -10,7 +10,7 @@ import Process from "@/components/sections/Process";
 import Situations from "@/components/sections/Situations";
 import Neighborhoods from "@/components/sections/Neighborhoods";
 import FAQSection from "@/components/sections/FAQSection";
-import CTASection from "@/components/sections/CTASection";
+import BottomForm from "@/components/sections/BottomForm";
 
 // One assembly for both locales, the dictionary is the only variable,
 // so /es can never drift structurally from the English home. Photograph
@@ -40,7 +40,7 @@ export default function HomePage({
       <Situations t={t} />
       <Neighborhoods t={t} image={img("neighborhoods")} />
       <FAQSection t={t} />
-      <CTASection t={t} locale={locale} />
+      <BottomForm t={t} locale={locale} />
     </>
   );
 }

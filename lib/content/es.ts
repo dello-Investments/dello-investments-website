@@ -23,7 +23,8 @@ export const es: SiteDict = {
       "Cierre en 7 días, o en la fecha que usted elija.",
     ],
     trustLine: "5.0 en Google · A+ BBB · Con licencia en Illinois",
-    imageAlt: "Acera arbolada de Chicago junto a una hilera de edificios de dos pisos de ladrillo y piedra gris",
+    imageAlt:
+      "Acera arbolada de Chicago junto a una hilera de edificios de dos pisos de ladrillo y piedra gris",
     formTitle: "Reciba su oferta en efectivo",
     formSubtitle: "En 24 horas. Sin cita.",
   },
@@ -71,7 +72,7 @@ export const es: SiteDict = {
       {
         quote:
           "Dello Investments got back to me very quickly. Alexa came out to my property and gave me an honest evaluation. The process was smooth, and I appreciated the transparency. I highly recommend them to anyone looking to sell their house hassle-free!",
-        name: "Mariana",
+        name: "Mariana A.",
         source: "Google",
       },
       {
@@ -137,10 +138,22 @@ export const es: SiteDict = {
     ],
     moreLabel: "Más información:",
     links: [
-      { label: "ayuda con ejecuciones hipotecarias en Chicago", href: "/foreclosure-service-chicago/" },
-      { label: "propiedades heredadas y en sucesión", href: "/inherited-property-sales-chicago/" },
-      { label: "empresa de inversión inmobiliaria de Chicago", href: "/property-investment-company-chicago/" },
-      { label: "Vea todas las situaciones que manejamos →", href: "/situations/" },
+      {
+        label: "ayuda con ejecuciones hipotecarias en Chicago",
+        href: "/foreclosure-service-chicago/",
+      },
+      {
+        label: "propiedades heredadas y en sucesión",
+        href: "/inherited-property-sales-chicago/",
+      },
+      {
+        label: "empresa de inversión inmobiliaria de Chicago",
+        href: "/property-investment-company-chicago/",
+      },
+      {
+        label: "Vea todas las situaciones que manejamos →",
+        href: "/situations/",
+      },
     ],
   },
   neighborhoods: {
@@ -199,6 +212,19 @@ export const es: SiteDict = {
       },
     ],
   },
+  bottomForm: {
+    title: "¿Quiere Vender Su Casa en Chicago al Contado?",
+    intro: "Tres formas de empezar:",
+    call: {
+      label: "Llame:",
+      body: "Hable con una persona real, los 7 días de la semana.",
+    },
+    offer: {
+      label: "Reciba Su Oferta:",
+      body: "Llene el formulario y reciba una oferta en efectivo por escrito en 24 horas.",
+    },
+    email: { label: "Correo:", body: "Mándenos la dirección y su situación." },
+  },
   cta: {
     title: "Obtenga hoy su oferta justa en efectivo.",
     body: "Empezar toma cinco minutos y escuchar el número no cuesta nada, y cuando llame, envíe un texto o llene el formulario, el equipo de Karen le responderá cualquier día de la semana.",
@@ -221,7 +247,8 @@ export const es: SiteDict = {
     submit: "Obtener Mi Oferta",
     submitting: "Enviando…",
     successTitle: "Gracias, lo recibimos.",
-    successBody: "Le llamaremos o le enviaremos un texto pronto, dentro de 24 horas como máximo.",
+    successBody:
+      "Le llamaremos o le enviaremos un texto pronto, dentro de 24 horas como máximo.",
     offerTitle: "Reciba una oferta en efectivo en 24 horas. Sin cita.",
     offerSubtitle:
       "Solo mándenos unas fotos. Podemos darle un número sin ir a su casa.",
@@ -239,31 +266,58 @@ export const es: SiteDict = {
     inviteNo: "No, gracias, solo llámenme",
     notThere: "¿No está en la casa ahora?",
     sendLink: "Envíenme un enlace para agregar fotos después",
-    linkSent: "Listo. Revise su correo para ver el enlace. Funciona por 7 días.",
-    linkFailed: "No pudimos enviar el correo. Puede mandar las fotos por texto al (312) 975-5557.",
-    noThanksBody: "Con gusto. Le llamaremos o le enviaremos un texto pronto, dentro de 24 horas como máximo.",
+    linkSent:
+      "Listo. Revise su correo para ver el enlace. Funciona por 7 días.",
+    linkFailed:
+      "No pudimos enviar el correo. Puede mandar las fotos por texto al (312) 975-5557.",
+    noThanksBody:
+      "Con gusto. Le llamaremos o le enviaremos un texto pronto, dentro de 24 horas como máximo.",
     progress: "Paso 2 de 2",
     title: "Unas preguntas rápidas",
     qType: "¿Qué tipo de propiedad es?",
-    types: ["Casa", "2 unidades", "3 unidades", "4 unidades", "5 o más unidades", "Otro"],
+    types: [
+      "Casa",
+      "2 unidades",
+      "3 unidades",
+      "4 unidades",
+      "5 o más unidades",
+      "Otro",
+    ],
     qBedsBaths: "Recámaras y baños",
     beds: "Recámaras",
     baths: "Baños",
     qCondition: "¿En qué condición está?",
-    conditions: ["Lista para vivir", "Necesita algo de trabajo", "Necesita mucho trabajo", "No se puede vivir ahí"],
+    conditions: [
+      "Lista para vivir",
+      "Necesita algo de trabajo",
+      "Necesita mucho trabajo",
+      "No se puede vivir ahí",
+    ],
     qOccupancy: "¿Alguien vive ahí?",
-    occupancies: ["Usted", "Inquilinos", "Familia", "Nadie (vacía)", "Otra persona o desconocido"],
+    occupancies: [
+      "Usted",
+      "Inquilinos",
+      "Familia",
+      "Nadie (vacía)",
+      "Otra persona o desconocido",
+    ],
     qListed: "¿Está a la venta con un agente de bienes raíces ahora?",
     qWholesaler: "¿Es usted wholesaler (mayorista de bienes raíces)?",
     yesNo: ["Sí", "No"],
     qBasement: "¿Sótano?",
     basements: ["Terminado", "Sin terminar", "No tiene"],
     qTimeline: "¿Qué tan pronto quiere vender?",
-    timelines: ["Lo antes posible", "30 días", "60 a 90 días", "Solo estoy viendo opciones"],
+    timelines: [
+      "Lo antes posible",
+      "30 días",
+      "60 a 90 días",
+      "Solo estoy viendo opciones",
+    ],
     qBestTime: "¿Mejor hora para llamarle?",
     bestTimes: ["Mañana", "Tarde", "Noche", "Cualquier hora"],
     qNotes: "¿Algo que debamos saber?",
-    notesPlaceholder: "Una reparación grande, impuestos atrasados, un inquilino, una herencia, lo que sea",
+    notesPlaceholder:
+      "Una reparación grande, impuestos atrasados, un inquilino, una herencia, lo que sea",
     photosTitle: "Fotos (opcional, hasta 15)",
     dontClean:
       "No limpie ni arregle nada. Muéstrenos la casa como está, con daños incluidos. Así le podemos dar un número más exacto.",
@@ -276,26 +330,31 @@ export const es: SiteDict = {
     uploading: "Subiendo…",
     photoCount: "{n} de 15 fotos agregadas",
     tooMany: "Son más de 15 fotos. Agregamos las primeras.",
-    badFile: "Un archivo no era una foto o pesaba más de 10 MB, así que lo saltamos.",
+    badFile:
+      "Un archivo no era una foto o pesaba más de 10 MB, así que lo saltamos.",
     uploadFailed: "Una foto no se subió. Por favor, inténtelo de nuevo.",
     textLabel: "¿Es más fácil por texto?",
     textBody: "Mande las fotos al (312) 975-5557.",
-    videoCall: "Prefiero una videollamada de 10 minutos. Le muestro la casa con mi teléfono.",
+    videoCall:
+      "Prefiero una videollamada de 10 minutos. Le muestro la casa con mi teléfono.",
     noPhotosOk: "Sin fotos también está bien. Haremos una visita rápida.",
     submit: "Enviar",
     submitting: "Enviando…",
-    sendFailed: "No se envió. Inténtelo de nuevo, o llámenos o envíe un texto al (312) 975-5557.",
+    sendFailed:
+      "No se envió. Inténtelo de nuevo, o llámenos o envíe un texto al (312) 975-5557.",
     doneTitle: "Recibido. Gracias.",
     doneBody1:
       "Tendremos su oferta por escrito lista dentro de 24 horas. Le llamaremos para explicarle los números y luego se la enviaremos por escrito.",
     doneBody2:
       "La oferta se basa en sus fotos. Antes de firmar nada, hacemos una visita corta para confirmar que la casa es como en las fotos. Sin presión, y la oferta no vence de un día para otro.",
     laterTitle: "Agregue fotos de su casa",
-    laterBody: "Agregue sus fotos aquí. Van directo al equipo que prepara su oferta.",
+    laterBody:
+      "Agregue sus fotos aquí. Van directo al equipo que prepara su oferta.",
     laterExpired:
       "Este enlace ya venció o no funciona. Puede mandar las fotos por texto al (312) 975-5557, o llamarnos al mismo número.",
     laterDoneTitle: "Recibimos sus fotos. Gracias.",
-    laterDoneBody: "Ya las tiene nuestro equipo. Le llamaremos para revisar su oferta.",
+    laterDoneBody:
+      "Ya las tiene nuestro equipo. Le llamaremos para revisar su oferta.",
   },
   footer: {
     tagline:

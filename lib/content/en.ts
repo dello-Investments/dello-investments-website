@@ -72,7 +72,7 @@ export const en: SiteDict = {
       {
         quote:
           "Dello Investments got back to me very quickly. Alexa came out to my property and gave me an honest evaluation. The process was smooth, and I appreciated the transparency. I highly recommend them to anyone looking to sell their house hassle-free!",
-        name: "Mariana",
+        name: "Mariana A.",
         source: "Google",
       },
       {
@@ -199,6 +199,16 @@ export const en: SiteDict = {
         a: "Often, yes, Illinois foreclosure takes 12-18 months, so there's usually time to sell, protect your credit, and keep your equity. If keeping your home is the goal, we'll point you to HUD-approved counseling instead. Every situation is different, so talk to us early.",
       },
     ],
+  },
+  bottomForm: {
+    title: "Ready to Sell Your Chicago House for Cash?",
+    intro: "Three ways to get started:",
+    call: { label: "Call:", body: "Talk to a real person, 7 days a week." },
+    offer: {
+      label: "Get Your Offer:",
+      body: "Fill out the form for a written cash offer in 24 hours.",
+    },
+    email: { label: "Email:", body: "Send us your address and situation." },
   },
   cta: {
     title: "Get your fair cash offer today.",

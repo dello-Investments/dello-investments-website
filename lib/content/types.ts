@@ -71,6 +71,15 @@ export interface SiteDict {
     title: string;
     items: { q: string; a: string }[];
   };
+  // Bottom of the homepage: "three ways to get started" beside a second
+  // copy of the lead form (the old Squarespace layout).
+  bottomForm: {
+    title: string;
+    intro: string;
+    call: { label: string; body: string };
+    offer: { label: string; body: string };
+    email: { label: string; body: string };
+  };
   cta: {
     title: string;
     body: string;

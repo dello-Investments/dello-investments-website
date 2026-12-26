@@ -9,8 +9,9 @@ import Step2 from "./Step2";
 
 // Localized cash-offer form. Includes a honeypot ("company") that stays
 // invisible to humans; the API silently accepts bot submissions that fill it.
-// `compact` (the homepage hero) drops the optional message box so the form
-// stays short. `heading` swaps in a shorter title for that spot.
+// `compact` (the homepage forms) drops the optional message box so the form
+// stays short. `heading` swaps in a shorter title; `heading={null}` hides it
+// when the section around the form already has one.
 export default function ContactForm({
   t,
   s,
@@ -21,7 +22,7 @@ export default function ContactForm({
   t: SiteDict["contactPage"];
   s: SiteDict["step2"];
   lang: string;
-  heading?: { title: string; subtitle: string };
+  heading?: { title: string; subtitle: string } | null;
   compact?: boolean;
 }) {
   const [values, setValues] = useState({
@@ -127,14 +128,16 @@ export default function ContactForm({
 
   return (
     <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
-      <div className="mb-2">
-        <h2 className="text-2xl sm:text-3xl">
-          {heading?.title ?? t.offerTitle}
-        </h2>
-        <p className="mt-2 text-muted">
-          {heading?.subtitle ?? t.offerSubtitle}
-        </p>
-      </div>
+      {heading !== null && (
+        <div className="mb-2">
+          <h2 className="text-2xl sm:text-3xl">
+            {heading?.title ?? t.offerTitle}
+          </h2>
+          <p className="mt-2 text-muted">
+            {heading?.subtitle ?? t.offerSubtitle}
+          </p>
+        </div>
+      )}
       {/* Honeypot, visually hidden, tab-skipped, ignored by real users */}
       <div
         className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden"
