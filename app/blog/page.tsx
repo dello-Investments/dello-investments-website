@@ -5,7 +5,7 @@ import { portedKey } from "@/lib/admin/defaults";
 import { getDict } from "@/lib/content";
 import { blogPosts, getContentPage, heroFor } from "@/lib/pages";
 import { generateBreadcrumbSchema } from "@/lib/schema";
-import CTASection from "@/components/sections/CTASection";
+import BottomForm from "@/components/sections/BottomForm";
 import Reveal from "@/components/ui/Reveal";
 
 export const dynamic = "force-dynamic";
@@ -104,7 +104,7 @@ export default function BlogIndex() {
         </div>
       </section>
 
-      <CTASection t={t} locale="en" />
+      <BottomForm t={t} locale="en" />
     </>
   );
 }
